@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S&M Açaí — Feito para o seu momento | Quatá - SP</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF7F0',
+                        'cream-card': '#FFFDF8',
+                        acai: {
+                            DEFAULT: '#6E1864',
+                            hover: '#53124B',
+                            dark: '#4A1C59',
+                            soft: '#F4EAF3',
+                            bg: '#2D0A2E',
+                            deep: '#240725',
+                            plum: '#320C34',
+                            card: '#3D103F',
+                            grad: '#451247'
+                        },
+                        sun: {
+                            DEFAULT: '#F4D03F',
+                            hover: '#E6BF26',
+                            bright: '#EBF046'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background: linear-gradient(180deg, #2D0A2E 0%, #320C34 50%, #240725 100%);
+            color: #FAF7F0;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        }
+        /* Esconde barra de rolagem horizontal das abas no mobile */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Sublinhado amarelo editorial */
+        .underline-sun {
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+        .underline-sun::after {
+            content: '';
+            position: absolute;
+            left: -4px;
+            right: -6px;
+            bottom: 4px;
+            height: 14px;
+            background-color: rgba(244, 208, 63, 0.35);
+            border-radius: 999px;
+            z-index: -1;
+            transform: rotate(-1.2deg);
+        }
+
+        /* Moldura orgânica em arco para foto do Hero */
+        .hero-arch {
+            border-radius: 52% 48% 18% 22% / 44% 46% 18% 18%;
+            transform: rotate(-1.5deg);
+        }
+        .hero-arch img {
+            transform: rotate(1.5deg) scale(1.04);
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hero-arch:hover img {
+            transform: rotate(1.5deg) scale(1.1);
+        }
+
+        /* Animações flutuantes orgânicas */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+            50% { transform: translateY(-12px) rotate(-0.8deg); }
+        }
+        @keyframes floatBadgeA {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes floatBadgeB {
+            0%, 100% { transform: translateY(-50%) rotate(3deg); }
+            50% { transform: translateY(calc(-50% - 8px)) rotate(4.5deg); }
+        }
+        @keyframes floatBadgeC {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-6px); }
+        }
+        @keyframes driftBerry {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+            50% { transform: translate(12px, -18px) scale(1.12); opacity: 0.7; }
+        }
+        @keyframes twinkleSparkle {
+            0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(18deg); opacity: 0.75; }
+        }
+        .animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+        .animate-float-badge-a { animation: floatBadgeA 4.2s ease-in-out infinite; }
+        .animate-float-badge-b { animation: floatBadgeB 4.8s ease-in-out 0.6s infinite; }
+        .animate-float-badge-c { animation: floatBadgeC 5.2s ease-in-out 1.1s infinite; }
+        .animate-drift-1 { animation: driftBerry 7s ease-in-out infinite; }
+        .animate-drift-2 { animation: driftBerry 9s ease-in-out 1.5s infinite reverse; }
+        .animate-drift-3 { animation: driftBerry 8s ease-in-out 0.8s infinite; }
+        .animate-twinkle { animation: twinkleSparkle 3.5s ease-in-out infinite; }
+
+        /* Shimmer diagonal em botões primários */
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            transition: none;
+            pointer-events: none;
+        }
+        .btn-shimmer:hover::before {
+            animation: shimmerSweep 0.75s ease-out forwards;
+        }
+        @keyframes shimmerSweep {
+            100% { left: 160%; }
+        }
+
+        /* Anel pulsante no botão flutuante do WhatsApp */
+        @keyframes pulseRing {
+            0% { transform: scale(1); opacity: 0.65; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+        .pulse-ring::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 3px solid #10b981;
+            animation: pulseRing 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Pop / Bounce no badge do carrinho */
+        @keyframes badgePop {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.45); }
+            70% { transform: scale(0.92); }
+            100% { transform: scale(1); }
+        }
+        .badge-pop { animation: badgePop 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animações suaves */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-right { animation: slideInRight 0.28s ease-out forwards; }
+        .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+
+        /* Cartões de seleção no modal e carrinho */
+        .option-card input:checked + div {
+            border-color: #F4D03F;
+            background-color: rgba(244, 208, 63, 0.14);
+            box-shadow: 0 0 0 2px rgba(244, 208, 63, 0.22);
+        }
+        .option-card input:checked + div .check-dot {
+            background-color: #F4D03F;
+            border-color: #F4D03F;
+            color: #240725;
+        }
+    </style>
+</head>
+<body class="bg-acai-bg text-[#FAF7F0] antialiased selection:bg-sun selection:text-acai-deep">
+
+    <!-- 1. BARRA SUPERIOR (Announcement Bar) -->
+    <div class="bg-[#1B051C] text-[#EBDCEB] text-xs sm:text-[13px] py-2 px-4 text-center font-medium tracking-wide border-b border-sun/15">
+        ✨ Um pouco de açaí. Um tanto de felicidade.
+        <span class="text-sun font-semibold ml-1">Feito com carinho em Quatá 💜</span>
+    </div>
+
+    <!-- 2. HEADER / NAVBAR -->
+    <header id="main-header" class="sticky top-0 z-40 bg-[#240725]/90 backdrop-blur-md border-b border-white/10 transition-shadow duration-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-3 group shrink-0">
+                <div class="w-12 h-12 rounded-full bg-acai border-[3px] border-sun flex flex-col items-center justify-center text-white leading-none shadow-lg shadow-black/30 group-hover:scale-105 transition">
+                    <span class="font-serif font-extrabold text-[13px] tracking-tight">S&amp;M</span>
+                    <span class="text-[8px] font-bold tracking-widest text-sun uppercase mt-0.5">Açaí</span>
+                </div>
+                <div class="leading-tight">
+                    <span class="font-serif font-bold text-xl text-cream block">S&amp;M Açaí</span>
+                    <span class="text-[10px] font-bold tracking-[0.16em] text-sun/90 uppercase block">Feito para o seu momento</span>
+                </div>
+            </a>
+
+            <!-- Links Centrais (Desktop) -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#EBDCEB]">
+                <a href="#inicio" class="hover:text-sun transition">Início</a>
+                <a href="#cardapio" class="hover:text-sun transition">Nosso cardápio</a>
+                <a href="#sobre" class="hover:text-sun transition">A S&amp;M</a>
+                <a href="#onde-estamos" class="hover:text-sun transition">Onde estamos</a>
+            </nav>
+
+            <!-- Botão Fazer meu pedido -->
+            <button onclick="openCart()" class="btn-shimmer relative inline-flex items-center gap-2 bg-sun hover:bg-sun-hover text-acai-deep font-extrabold text-xs sm:text-sm px-4 sm:px-6 py-3 rounded-full shadow-lg shadow-black/25 transition active:scale-95 shrink-0">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span class="hidden sm:inline">Fazer meu pedido</span>
+                <span class="sm:hidden">Pedido</span>
+                <span class="hidden sm:inline">→</span>
+                <span id="cart-badge" class="ml-0.5 bg-acai-deep text-sun text-[11px] font-extrabold min-w-[20px] h-[20px] rounded-full flex items-center justify-center px-1">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. SEÇÃO HERO -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-[#2D0A2E] via-[#3B0F3D] to-[#451247]">
+        <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-acai/40 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-sun/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Frutinhas de açaí e brilhos flutuando no fundo -->
+        <div class="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
+            <span class="animate-drift-1 absolute top-20 left-[12%] w-4 h-4 rounded-full bg-gradient-to-br from-[#9B3692] to-[#3B0F3D] shadow-[0_0_16px_rgba(155,54,146,0.75)]"></span>
+            <span class="animate-drift-2 absolute bottom-24 left-[42%] w-3 h-3 rounded-full bg-gradient-to-br from-[#7E2276] to-[#240725] shadow-[0_0_12px_rgba(126,34,118,0.65)]"></span>
+            <span class="animate-drift-3 absolute top-32 right-[10%] w-5 h-5 rounded-full bg-gradient-to-br from-[#A63A9C] to-[#2D0A2E] shadow-[0_0_18px_rgba(166,58,156,0.7)]"></span>
+            <span class="animate-twinkle absolute top-28 left-[32%] text-sun text-sm select-none">✦</span>
+            <span class="animate-twinkle absolute bottom-28 right-[42%] text-sun text-xs select-none" style="animation-delay:1.2s">✦</span>
+            <span class="animate-twinkle absolute top-1/2 left-[6%] text-sun/70 text-xs select-none" style="animation-delay:2s">✧</span>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-14 md:pb-20 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center relative z-10">
+            <!-- Coluna Esquerda: Texto Editorial -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] text-sun uppercase">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sun ring-4 ring-sun/25"></span>
+                    Seu açaí favorito em Quatá
+                </div>
+
+                <h1 class="font-serif font-bold text-cream text-3xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+                    Excelência em cada detalhe: experimente o verdadeiro sabor do <span class="italic font-semibold text-sun underline-sun">SM Açaí.</span>
+                </h1>
+
+                <p class="text-[#EBDCEB] text-base sm:text-lg leading-relaxed max-w-lg">
+                    Açaí cremoso, frutas fresquinhas e aquela combinação que só você sabe fazer. Aqui, cada colherada tem um pouquinho de felicidade.
+                </p>
+
+                <!-- Botões -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#cardapio" class="btn-shimmer inline-flex items-center gap-2.5 bg-sun hover:bg-sun-hover text-acai-deep font-extrabold px-7 py-3.5 rounded-full shadow-lg shadow-black/30 transition active:scale-95 text-sm sm:text-base">
+                        <i data-lucide="utensils" class="w-4 h-4"></i>
+                        Explorar o cardápio →
+                    </a>
+                    <a href="https://wa.me/5518996559226?text=Ol%C3%A1%20S%26M%20A%C3%A7a%C3%AD!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" class="btn-shimmer inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur border border-sun/40 text-cream font-bold px-6 py-3.5 rounded-full transition text-sm sm:text-base">
+                        <i data-lucide="message-circle" class="w-4 h-4 text-sun"></i>
+                        Pedir no WhatsApp
+                    </a>
+                </div>
+
+                <!-- Avaliação Google -->
+                <div class="flex items-center gap-3 pt-2">
+                    <div class="w-10 h-10 rounded-full bg-sun text-acai-deep flex items-center justify-center shadow-md shrink-0">
+                        <i data-lucide="star" class="w-5 h-5 fill-acai-deep"></i>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
+                        <span class="font-serif font-bold text-lg text-cream">4,8</span>
+                        <span class="text-sun tracking-tight text-base" aria-label="4,8 de 5 estrelas">★★★★★</span>
+                        <span class="text-[#EBDCEB]/90 font-medium">16 avaliações no Google</span>
+                    </div>
+                </div>
+
+                <!-- Rodapé discreto -->
+                <div class="pt-4 border-t border-white/12 flex items-center justify-between max-w-md text-xs sm:text-sm text-[#EBDCEB]/80 font-medium">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-sun"></i>
+                        Feito com carinho em Quatá, SP
+                    </span>
+                    <i data-lucide="heart" class="w-4 h-4 text-sun/80"></i>
+                </div>
+            </div>
+
+            <!-- Coluna Direita: Foto em Arco + 3 Selos Flutuantes -->
+            <div class="lg:col-span-6 flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-[440px] px-4 py-6">
+                    <!-- Moldura em Arco -->
+                    <div class="hero-arch animate-float-slow relative w-full aspect-[4/4.2] bg-gradient-to-br from-[#451247] via-[#320C34] to-[#240725] border-[8px] border-sun shadow-2xl shadow-black/50 overflow-hidden">
+                        <img
+                            src="https://i.postimg.cc/yxXy8cxR/acai2.jpg"
+                            alt="Açaí S&M"
+                            class="w-full h-full object-cover object-center"
+                            onerror="this.onerror=null; this.src='https://placehold.co/600x630/6E1864/F4D03F?text=S%26M+A%C3%A7a%C3%AD';"
+                        >
+                    </div>
+
+                    <!-- Selo Flutuante 1: Topo esquerdo (pill creme/glass) -->
+                    <div class="animate-float-badge-a absolute top-12 -left-1 sm:left-0 bg-[#240725]/95 backdrop-blur text-cream text-xs sm:text-sm font-bold px-4 py-2 rounded-full shadow-xl border border-sun/40 flex items-center gap-1.5 z-10">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sun"></i>
+                        A felicidade tem sabor.
+                    </div>
+
+                    <!-- Selo Flutuante 2: Direita meio (círculo amarelo) -->
+                    <div class="animate-float-badge-b absolute top-1/2 -right-2 sm:-right-4 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-sun border-4 border-[#2D0A2E] shadow-2xl flex flex-col items-center justify-center text-center p-2 leading-tight z-10">
+                        <span class="text-[10px] sm:text-[11px] font-bold text-acai-deep">Seu açaí<br>a partir de</span>
+                        <span class="font-serif font-extrabold text-2xl sm:text-[26px] text-acai-deep my-0.5">R$ 13</span>
+                        <span class="text-[10px] font-semibold text-acai-deep">do seu jeito!</span>
+                    </div>
+
+                    <!-- Selo Flutuante 3: Base (pill ameixa escura) -->
+                    <div class="animate-float-badge-c absolute bottom-2 left-1/2 whitespace-nowrap bg-[#1B051C]/95 text-cream text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full shadow-2xl border border-sun/35 flex items-center gap-1.5 z-10">
+                        Uma colherada e o dia fica melhor. <span class="text-sun">♡</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FAIXA AMARELA DE DIFERENCIAIS -->
+    <section class="bg-sun border-y border-[#E5C12B]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-acai-deep/15">
+            <div class="group py-4 px-3 flex items-center justify-center gap-2.5 text-acai-deep font-bold text-xs sm:text-sm transition">
+                <i data-lucide="bike" class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"></i>
+                <span>Entrega por R$ 2,00</span>
+            </div>
+            <div class="group py-4 px-3 flex items-center justify-center gap-2.5 text-acai-deep font-bold text-xs sm:text-sm transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"></i>
+                <span>Retire na loja</span>
+            </div>
+            <div class="group py-4 px-3 flex items-center justify-center gap-2.5 text-acai-deep font-bold text-xs sm:text-sm transition">
+                <i data-lucide="heart" class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"></i>
+                <span>Feito com carinho</span>
+            </div>
+            <div class="group py-4 px-3 flex items-center justify-center gap-2.5 text-acai-deep font-bold text-xs sm:text-sm transition">
+                <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110"></i>
+                <span>Aceitamos Pix e cartão</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CARDÁPIO INTERATIVO COMPLETO -->
+    <main id="cardapio" class="bg-[#240725] py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-3 mb-10">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] text-sun uppercase">
+                    <span class="w-2 h-2 rounded-full bg-sun"></span>
+                    Nosso Cardápio
+                </span>
+                <h2 class="font-serif font-bold text-4xl sm:text-5xl text-cream">
+                    Escolha o seu <span class="italic text-sun underline-sun">favorito.</span>
+                </h2>
+                <p class="text-[#EBDCEB] text-sm sm:text-base">
+                    Todos os copos e marmitas incluem <strong class="text-sun">1 cobertura</strong>, <strong class="text-sun">2 frutas</strong> e <strong class="text-sun">2 complementos grátis</strong>. Clique para montar do seu jeito!
+                </p>
+            </div>
+
+            <!-- Filtros em Pill -->
+            <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-8" id="category-tabs">
+                <button onclick="filterCategory('todos')" data-cat="todos" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-extrabold transition bg-sun text-acai-deep shadow-md">
+                    Todos
+                </button>
+                <button onclick="filterCategory('copo')" data-cat="copo" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition bg-[#3D103F] text-cream border border-white/15 hover:border-sun/60">
+                    Açaí no Copo
+                </button>
+                <button onclick="filterCategory('marmita')" data-cat="marmita" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition bg-[#3D103F] text-cream border border-white/15 hover:border-sun/60">
+                    Marmita 1 KG
+                </button>
+                <button onclick="filterCategory('frozen')" data-cat="frozen" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition bg-[#3D103F] text-cream border border-white/15 hover:border-sun/60">
+                    Frozen / Cupuaçu / Zero
+                </button>
+                <button onclick="filterCategory('especiais')" data-cat="especiais" class="cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition bg-[#3D103F] text-cream border border-white/15 hover:border-sun/60">
+                    Especiais
+                </button>
+            </div>
+
+            <!-- Conteúdo do Cardápio (Renderizado via JS) -->
+            <div id="menu-sections" class="space-y-14"></div>
+        </div>
+    </main>
+
+    <!-- 6. SEÇÃO SOBRE (#sobre) -->
+    <section id="sobre" class="bg-[#320C34] border-y border-white/10 py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+            <div class="md:col-span-6 space-y-5">
+                <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-[0.14em] text-sun uppercase">
+                    <span class="w-2 h-2 rounded-full bg-sun"></span>
+                    A S&amp;M Açaí
+                </span>
+                <h2 class="font-serif font-bold text-4xl sm:text-5xl text-cream leading-tight">
+                    Sabor de verdade, <span class="italic text-sun">feito em Quatá.</span>
+                </h2>
+                <p class="text-[#EBDCEB] leading-relaxed text-sm sm:text-base">
+                    Na <strong class="text-cream">S&amp;M Açaí</strong>, acreditamos que cada colherada é uma pausa boa no seu dia. Trabalhamos com açaí cremoso de qualidade (<strong class="text-sun">Polpa Norte</strong> e <strong class="text-sun">Doce Polpa</strong>), opções de <strong class="text-sun">Frozen, Cupuaçu e Açaí Zero</strong>, além de frutas fresquinhas e acompanhamentos selecionados.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                    <div class="bg-[#3D103F] rounded-2xl p-4 border border-sun/20">
+                        <h4 class="font-serif font-bold text-sun text-lg mb-1">1x Cobertura Grátis</h4>
+                        <p class="text-xs text-[#EBDCEB]">Leite condensado, Mel, Morango, Chocolate, Menta ou Doce de leite.</p>
+                    </div>
+                    <div class="bg-[#3D103F] rounded-2xl p-4 border border-sun/20">
+                        <h4 class="font-serif font-bold text-sun text-lg mb-1">2x Frutas + 2x Extras</h4>
+                        <p class="text-xs text-[#EBDCEB]">Monte a combinação perfeita sem pagar nada a mais no seu copo ou marmita.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-6 grid grid-cols-2 gap-4 reveal">
+                <!-- Frame estilo janela (macOS) -->
+                <div class="col-span-2 bg-[#1B051C]/95 rounded-2xl border border-white/12 shadow-2xl overflow-hidden">
+                    <!-- Barra superior estilo janela -->
+                    <div class="px-5 py-3.5 border-b border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                            <span class="w-3 h-3 rounded-full bg-slate-500"></span>
+                        </div>
+                        <span class="font-mono text-[10px] sm:text-xs text-[#EBDCEB]/70 tracking-wider uppercase truncate">
+                            S&amp;M AÇAÍ • 19780-000 • QUATÁ-SP
+                        </span>
+                    </div>
+
+                    <!-- Conteúdo interno -->
+                    <div class="p-4 sm:p-5 space-y-4">
+                        <!-- Sub-card 1: Degradê roxo/vinho brilhante -->
+                        <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#6E1864] via-[#4A1248] to-[#260727] border border-sun/25 shadow-lg space-y-5">
+                            <div class="flex items-start justify-between gap-4">
+                                <div class="space-y-1.5">
+                                    <span class="text-[11px] font-extrabold tracking-[0.14em] text-sun uppercase block">Atendimento S&amp;M</span>
+                                    <h3 class="font-serif font-bold text-2xl sm:text-3xl text-cream leading-tight">Açaí no Copo &amp; Marmita</h3>
+                                </div>
+                                <div class="w-11 h-11 rounded-xl bg-sun/15 border border-sun/35 text-sun flex items-center justify-center shrink-0">
+                                    <i data-lucide="flame" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-[#EBDCEB]/90 leading-relaxed">
+                                Açaí cremoso Polpa Norte e Doce Polpa, frutas fresquinhas e entrega rápida em Quatá.
+                            </p>
+
+                            <div class="pt-4 border-t border-white/15 grid grid-cols-2 gap-4">
+                                <div>
+                                    <span class="text-[11px] text-[#EBDCEB]/75 block">Aberto todos os dias</span>
+                                    <span class="text-sm sm:text-base font-extrabold text-cream">Fecha às 23:00</span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] text-[#EBDCEB]/75 block">Taxa de Entrega</span>
+                                    <span class="text-sm sm:text-base font-extrabold text-sun">R$ 2,00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-card 2: Dourado/âmbar escuro -->
+                        <div class="rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#3D2C0A]/90 to-[#2A1D06]/90 border border-sun/35 flex items-center gap-4">
+                            <div class="w-11 h-11 rounded-xl bg-sun/15 border border-sun/40 text-sun flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div class="space-y-0.5 min-w-0">
+                                <h4 class="font-bold text-sm sm:text-base text-sun">Avaliação 4,8 no Google</h4>
+                                <p class="text-xs text-[#EBDCEB]/90 leading-relaxed">
+                                    16 avaliações • Refeição no local e retirada na porta na Av. Comendador José Giorgi, 578.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. SEÇÃO ONDE ESTAMOS (#onde-estamos) -->
+    <section id="onde-estamos" class="bg-[#240725] py-16 sm:py-20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+            <div class="bg-gradient-to-br from-[#3D103F] to-[#2D0A2E] text-cream rounded-2xl p-6 sm:p-10 lg:p-12 shadow-2xl border border-sun/25 overflow-hidden relative">
+                <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-sun/15 blur-3xl pointer-events-none"></div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="md:col-span-7 space-y-5">
+                        <span class="inline-block bg-sun text-acai-deep text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                            Onde Estamos
+                        </span>
+                        <h2 class="font-serif font-bold text-3xl sm:text-4xl lg:text-5xl">
+                            Venha saborear em <span class="italic text-sun">Quatá - SP</span>
+                        </h2>
+                        <div class="space-y-3 text-sm sm:text-base text-[#EBDCEB]">
+                            <p class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-5 h-5 text-sun shrink-0 mt-0.5"></i>
+                                <span><strong class="text-cream">Endereço:</strong> Av. Comendador José Giorgi, 578, Quatá - SP, 19780-000</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <i data-lucide="clock" class="w-5 h-5 text-sun shrink-0"></i>
+                                <span><strong class="text-cream">Horário:</strong> Aberto • Fecha às 23:00</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-sun shrink-0"></i>
+                                <span><strong class="text-cream">Serviços:</strong> Refeição no local, Retirada na porta e Entrega (R$ 2,00)</span>
+                            </p>
+                            <p class="flex items-center gap-2.5">
+                                <i data-lucide="phone" class="w-5 h-5 text-sun shrink-0"></i>
+                                <span><strong class="text-cream">WhatsApp:</strong> (18) 99655-9226</span>
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Comendador+Jos%C3%A9+Giorgi,+578,+Quat%C3%A1+-+SP,+19780-000" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-sun hover:bg-sun-hover text-acai-deep font-extrabold px-6 py-3 rounded-full transition text-sm">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                                Traçar rota no Google Maps
+                            </a>
+                            <a href="https://wa.me/5518996559226?text=Ol%C3%A1%20S%26M%20A%C3%A7a%C3%AD!" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-full transition text-sm">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                Chamar no WhatsApp
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-5">
+                        <div class="bg-[#240725]/70 backdrop-blur border border-white/12 rounded-2xl p-6 text-center space-y-3">
+                            <div class="w-16 h-16 rounded-2xl bg-sun text-acai-deep flex items-center justify-center mx-auto">
+                                <i data-lucide="map-pinned" class="w-8 h-8"></i>
+                            </div>
+                            <p class="font-serif font-bold text-2xl text-cream">S&amp;M Açaí</p>
+                            <p class="text-xs text-[#EBDCEB]">Plus Code: Q822+94 Quatá, São Paulo</p>
+                            <div class="pt-2 border-t border-white/12 text-xs text-sun font-semibold">
+                                Aceitamos Pix, Cartão e Dinheiro
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#1B051C] border-t border-white/10 py-6 px-4 text-center text-xs text-[#EBDCEB]/80">
+        <p>© <span id="year"></span> <strong class="text-sun">S&amp;M Açaí</strong> — Feito com carinho em Quatá, SP.</p>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
+    <a href="https://wa.me/5518996559226?text=Ol%C3%A1%20S%26M%20A%C3%A7a%C3%AD!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Falar no WhatsApp" class="pulse-ring fixed bottom-5 right-5 z-30 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-105 active:scale-95">
+        <i data-lucide="message-circle" class="w-7 h-7 relative z-10"></i>
+    </a>
+
+    <!-- MODAL MONTADOR DE AÇAÍ -->
+    <div id="builder-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+        <div class="bg-[#2D0A2E] w-full sm:max-w-2xl max-h-[92vh] sm:rounded-3xl rounded-t-3xl flex flex-col overflow-hidden shadow-2xl border border-sun/25 animate-fade-up">
+            <!-- Topo -->
+            <div class="bg-[#240725] text-cream px-5 py-4 flex items-center justify-between shrink-0 border-b border-white/10">
+                <div>
+                    <span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider text-sun">Personalize</span>
+                    <h3 id="modal-title" class="font-serif font-bold text-xl leading-tight">Montar Açaí</h3>
+                </div>
+                <button onclick="closeBuilder()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Corpo -->
+            <div id="modal-body" class="p-5 overflow-y-auto space-y-6 flex-1 bg-[#2D0A2E] text-cream"></div>
+
+            <!-- Rodapé -->
+            <div class="bg-[#240725] border-t border-white/10 px-5 py-4 flex items-center justify-between gap-4 shrink-0">
+                <div>
+                    <span class="text-[10px] text-[#EBDCEB]/80 block uppercase font-bold tracking-wider">Total deste item</span>
+                    <span id="modal-item-price" class="font-serif font-bold text-2xl text-sun">R$ 0,00</span>
+                </div>
+                <button onclick="addBuiltItemToCart()" class="bg-sun hover:bg-sun-hover text-acai-deep font-extrabold px-6 py-3.5 rounded-full shadow-lg transition active:scale-95 flex items-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Adicionar ao Pedido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRINHO LATERAL (DRAWER) -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+        <div class="bg-[#2D0A2E] w-full max-w-md h-full flex flex-col shadow-2xl border-l border-sun/25 animate-slide-right">
+            <div class="bg-[#240725] text-cream px-5 py-4 flex items-center justify-between shrink-0 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-sun"></i>
+                    <h3 class="font-serif font-bold text-xl">Seu Pedido</h3>
+                </div>
+                <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-4 space-y-4 bg-[#2D0A2E]">
+                <div id="cart-items-list" class="space-y-3"></div>
+
+                <div id="cart-checkout-fields" class="space-y-4 hidden">
+                    <!-- Entrega ou Retirada -->
+                    <div class="bg-[#3D103F] rounded-2xl p-4 border border-white/10 space-y-2.5">
+                        <label class="text-xs font-extrabold uppercase tracking-wider text-sun block">Recebimento</label>
+                        <div class="grid grid-cols-1 gap-2">
+                            <label class="option-card cursor-pointer">
+                                <input type="radio" name="deliveryType" value="entrega" checked onchange="renderCart()" class="sr-only">
+                                <div class="bg-[#2D0A2E] border border-white/15 rounded-xl p-3 flex items-center justify-between transition text-cream">
+                                    <span class="text-sm font-semibold">Entrega em casa</span>
+                                    <span class="text-xs font-bold bg-sun text-acai-deep px-2.5 py-0.5 rounded-full">+ R$ 2,00</span>
+                                </div>
+                            </label>
+                            <label class="option-card cursor-pointer">
+                                <input type="radio" name="deliveryType" value="retirada" onchange="renderCart()" class="sr-only">
+                                <div class="bg-[#2D0A2E] border border-white/15 rounded-xl p-3 flex items-center justify-between transition text-cream">
+                                    <span class="text-sm font-semibold">Retirada na loja</span>
+                                    <span class="text-xs font-bold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">Grátis</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dados -->
+                    <div class="bg-[#3D103F] rounded-2xl p-4 border border-white/10 space-y-3">
+                        <div>
+                            <label for="customer-name" class="text-xs font-bold text-[#EBDCEB] block mb-1">Seu nome</label>
+                            <input id="customer-name" type="text" placeholder="Ex: Maria Silva" class="w-full bg-[#240725] text-cream placeholder:text-[#EBDCEB]/40 rounded-xl border border-white/15 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sun">
+                        </div>
+                        <div id="address-wrapper">
+                            <label for="customer-address" class="text-xs font-bold text-[#EBDCEB] block mb-1">Endereço para entrega</label>
+                            <input id="customer-address" type="text" placeholder="Rua, número e bairro" class="w-full bg-[#240725] text-cream placeholder:text-[#EBDCEB]/40 rounded-xl border border-white/15 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sun">
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-[#EBDCEB] block mb-1.5">Forma de pagamento</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="option-card cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="Pix" checked class="sr-only">
+                                    <div class="bg-[#2D0A2E] text-cream border border-white/15 rounded-xl py-2 text-center text-xs font-bold transition">Pix</div>
+                                </label>
+                                <label class="option-card cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="Cartão" class="sr-only">
+                                    <div class="bg-[#2D0A2E] text-cream border border-white/15 rounded-xl py-2 text-center text-xs font-bold transition">Cartão</div>
+                                </label>
+                                <label class="option-card cursor-pointer">
+                                    <input type="radio" name="paymentMethod" value="Dinheiro" class="sr-only">
+                                    <div class="bg-[#2D0A2E] text-cream border border-white/15 rounded-xl py-2 text-center text-xs font-bold transition">Dinheiro</div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#240725] border-t border-white/10 p-4 space-y-3 shrink-0">
+                <div class="space-y-1 text-sm">
+                    <div class="flex justify-between text-[#EBDCEB]">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal">R$ 0,00</span>
+                    </div>
+                    <div class="flex justify-between text-[#EBDCEB]">
+                        <span>Entrega</span>
+                        <span id="cart-fee">R$ 2,00</span>
+                    </div>
+                    <div class="flex justify-between font-serif font-bold text-xl text-sun pt-1 border-t border-dashed border-white/15">
+                        <span>Total</span>
+                        <span id="cart-total">R$ 0,00</span>
+                    </div>
+                </div>
+
+                <button id="whatsapp-btn" onclick="sendToWhatsApp()" disabled class="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-white/15 disabled:text-white/40 disabled:cursor-not-allowed text-white font-bold py-3.5 rounded-full shadow-lg transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    Finalizar Pedido no WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed top-24 right-4 z-[60] bg-[#1B051C] text-cream px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 transform translate-x-[130%] transition-transform duration-300 border border-sun/40">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-sun"></i>
+        <span id="toast-message">Adicionado ao pedido!</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const WHATSAPP_NUMBER = "5518996559226";
+        const DELIVERY_FEE = 2.00;
+
+        const COBERTURAS = ["Leite condensado", "Mel", "Morango", "Chocolate", "Menta", "Doce de leite"];
+        const FRUTAS = ["Morango", "Abacaxi", "Kiwi", "Maçã", "Banana", "Pêssego", "Manga"];
+        const COMPLEMENTOS = [
+            "Raspa de chocolate", "Sucrilhos", "Chocoboll", "Granola", "Leite em pó",
+            "Amendoim", "Paçoca", "Granulado colorido", "Granulado de chocolate",
+            "Confeti", "Bis branco / preto", "Ovomaltine", "Aveia"
+        ];
+
+        const ACRESCIMOS = [
+            { name: "Brigadeiro", copo: 4.00, marmita: 4.00 },
+            { name: "Creme de avelã", copo: 4.00, marmita: 6.00 },
+            { name: "Wafer branco", copo: 4.00, marmita: 6.00 },
+            { name: "Creme de ninho", copo: 4.00, marmita: 6.00 },
+            { name: "Ouro branco", copo: 2.00, marmita: 2.00 },
+            { name: "Sonho de valsa", copo: 2.00, marmita: 2.00 },
+            { name: "Cobertura extra", copo: 1.00, marmita: 1.00 },
+            { name: "Fruta extra", copo: 1.00, marmita: 2.00 },
+            { name: "Complemento extra", copo: 1.00, marmita: 2.00 }
+        ];
+
+        const PRODUCTS = [
+            // Açaí no Copo
+            { id: "copo-p", category: "copo", name: "Açaí no Copo P", size: "330ml", type: "copo", customizable: true,
+              bases: [{ label: "Doce Polpa", price: 13.00 }, { label: "Polpa Norte", price: 16.00 }],
+              desc: "Escolha entre Doce Polpa (R$ 13,00) ou Polpa Norte (R$ 16,00). Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "copo-m", category: "copo", name: "Açaí no Copo M", size: "440ml", type: "copo", customizable: true, badge: "Mais pedido",
+              bases: [{ label: "Doce Polpa", price: 15.00 }, { label: "Polpa Norte", price: 18.00 }],
+              desc: "Escolha entre Doce Polpa (R$ 15,00) ou Polpa Norte (R$ 18,00). Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "copo-g", category: "copo", name: "Açaí no Copo G", size: "550ml", type: "copo", customizable: true,
+              bases: [{ label: "Doce Polpa", price: 18.00 }, { label: "Polpa Norte", price: 21.00 }],
+              desc: "Escolha entre Doce Polpa (R$ 18,00) ou Polpa Norte (R$ 21,00). Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "copo-gg", category: "copo", name: "Açaí no Copo GG", size: "770ml", type: "copo", customizable: true,
+              bases: [{ label: "Doce Polpa", price: 22.00 }, { label: "Polpa Norte", price: 25.00 }],
+              desc: "Escolha entre Doce Polpa (R$ 22,00) ou Polpa Norte (R$ 25,00). Inclui 1 cobertura, 2 frutas e 2 complementos." },
+
+            // Marmita 1 KG
+            { id: "marmita-norte", category: "marmita", name: "Marmita 1 KG — Polpa Norte", size: "1 KG", type: "marmita", price: 38.00, customizable: true, badge: "Família",
+              desc: "1kg de Açaí Polpa Norte para dividir. Inclui 1 cobertura, 2 frutas e 2 complementos grátis." },
+            { id: "marmita-doce", category: "marmita", name: "Marmita 1 KG — Doce Polpa", size: "1 KG", type: "marmita", price: 36.00, customizable: true, badge: "Família",
+              desc: "1kg de Açaí Doce Polpa para dividir. Inclui 1 cobertura, 2 frutas e 2 complementos grátis." },
+
+            // Frozen / Cupuaçu / Zero
+            { id: "frozen-p", category: "frozen", name: "Frozen / Cupuaçu / Zero — P", size: "P", type: "copo", price: 16.00, customizable: true,
+              bases: [{ label: "Frozen", price: 16.00 }, { label: "Cupuaçu", price: 16.00 }, { label: "Açaí Zero", price: 16.00 }],
+              desc: "Escolha o sabor na hora de montar. Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "frozen-m", category: "frozen", name: "Frozen / Cupuaçu / Zero — M", size: "M", type: "copo", price: 18.00, customizable: true,
+              bases: [{ label: "Frozen", price: 18.00 }, { label: "Cupuaçu", price: 18.00 }, { label: "Açaí Zero", price: 18.00 }],
+              desc: "Escolha o sabor na hora de montar. Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "frozen-g", category: "frozen", name: "Frozen / Cupuaçu / Zero — G", size: "G", type: "copo", price: 21.00, customizable: true,
+              bases: [{ label: "Frozen", price: 21.00 }, { label: "Cupuaçu", price: 21.00 }, { label: "Açaí Zero", price: 21.00 }],
+              desc: "Escolha o sabor na hora de montar. Inclui 1 cobertura, 2 frutas e 2 complementos." },
+            { id: "frozen-gg", category: "frozen", name: "Frozen / Cupuaçu / Zero — GG", size: "GG", type: "copo", price: 25.00, customizable: true,
+              bases: [{ label: "Frozen", price: 25.00 }, { label: "Cupuaçu", price: 25.00 }, { label: "Açaí Zero", price: 25.00 }],
+              desc: "Escolha o sabor na hora de montar. Inclui 1 cobertura, 2 frutas e 2 complementos." },
+
+            // Especiais: Ninhotela & Salada de Frutas
+            { id: "ninhotela-p", category: "especiais", name: "Ninhotela — P", size: "P", type: "copo", price: 20.00, customizable: true, onlyFruits: true, badge: "Especial",
+              desc: "Açaí, sorvete napolitano, 2 frutas, leite condensado, leite em pó, creme de avelã e ovomaltine." },
+            { id: "ninhotela-m", category: "especiais", name: "Ninhotela — M", size: "M", type: "copo", price: 22.00, customizable: true, onlyFruits: true,
+              desc: "Açaí, sorvete napolitano, 2 frutas, leite condensado, leite em pó, creme de avelã e ovomaltine." },
+            { id: "ninhotela-g", category: "especiais", name: "Ninhotela — G", size: "G", type: "copo", price: 25.00, customizable: true, onlyFruits: true,
+              desc: "Açaí, sorvete napolitano, 2 frutas, leite condensado, leite em pó, creme de avelã e ovomaltine." },
+            { id: "ninhotela-gg", category: "especiais", name: "Ninhotela — GG", size: "GG", type: "copo", price: 29.00, customizable: true, onlyFruits: true,
+              desc: "Açaí, sorvete napolitano, 2 frutas, leite condensado, leite em pó, creme de avelã e ovomaltine." },
+            { id: "salada-p", category: "especiais", name: "Salada de Frutas — P", size: "P", type: "copo", price: 15.00, customizable: false,
+              desc: "Leite condensado, morango, banana, abacaxi, pêssego, kiwi, maçã, aveia e granola." },
+            { id: "salada-m", category: "especiais", name: "Salada de Frutas — M", size: "M", type: "copo", price: 19.00, customizable: false,
+              desc: "Leite condensado, morango, banana, abacaxi, pêssego, kiwi, maçã, aveia e granola." }
+        ];
+
+        let cart = [];
+        let activeCategory = 'todos';
+        let currentProduct = null;
+
+        const formatBRL = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-x-[130%]');
+            setTimeout(() => toast.classList.add('translate-x-[130%]'), 2500);
+        }
+
+        function filterCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                btn.className = btn.dataset.cat === cat
+                    ? 'cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-extrabold transition bg-sun text-acai-deep shadow-md'
+                    : 'cat-tab shrink-0 px-5 py-2.5 rounded-full text-sm font-bold transition bg-[#3D103F] text-cream border border-white/15 hover:border-sun/60';
+            });
+            renderMenu();
+        }
+
+        function renderMenu() {
+            const container = document.getElementById('menu-sections');
+            container.innerHTML = '';
+
+            const groups = [
+                { key: 'copo', title: 'Açaí no Copo', subtitle: 'Polpa Norte ou Doce Polpa — escolha a base ao montar.' },
+                { key: 'marmita', title: 'Marmita 1 KG', subtitle: 'Ideal para dividir com quem você gosta.' },
+                { key: 'frozen', title: 'Frozen, Cupuaçu & Açaí Zero', subtitle: 'Refrescantes e deliciosos nos tamanhos P, M, G e GG.' },
+                { key: 'especiais', title: 'Especiais: Ninhotela & Salada de Frutas', subtitle: 'Combinações assinadas pela S&M Açaí.' }
+            ];
+
+            groups.forEach(group => {
+                if (activeCategory !== 'todos' && activeCategory !== group.key) return;
+                const items = PRODUCTS.filter(p => p.category === group.key);
+                const section = document.createElement('div');
+                section.className = 'space-y-5 animate-fade-up';
+
+                section.innerHTML = `
+                    <div class="border-b border-white/10 pb-3">
+                        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-sun">${group.title}</h3>
+                        <p class="text-xs sm:text-sm text-[#EBDCEB]/85 mt-0.5">${group.subtitle}</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        ${items.map((item, idx) => {
+                            const startPrice = item.bases ? Math.min(...item.bases.map(b => b.price)) : item.price;
+                            return `
+                                <div onclick="openBuilder('${item.id}')" style="transition-delay:${idx * 55}ms" class="reveal relative bg-[#3D103F] rounded-2xl border border-white/12 hover:border-sun/70 hover:-translate-y-1.5 hover:shadow-[0_18px_36px_-10px_rgba(244,208,63,0.22)] transition-all duration-300 p-5 flex flex-col justify-between gap-4 cursor-pointer group">
+                                    ${item.badge ? `<span class="absolute -top-2.5 right-4 bg-sun text-acai-deep text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md uppercase tracking-wide">${item.badge}</span>` : ''}
+                                    <div class="space-y-2">
+                                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sun/15 text-sun border border-sun/25">${item.size}</span>
+                                        <h4 class="font-serif font-bold text-xl text-cream group-hover:text-sun transition leading-snug">${item.name}</h4>
+                                        <p class="text-xs text-[#EBDCEB]/85 leading-relaxed">${item.desc}</p>
+                                    </div>
+                                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                                        <div>
+                                            ${item.bases && item.bases.some(b => b.price !== startPrice) ? '<span class="text-[10px] text-[#EBDCEB]/75 block leading-none">a partir de</span>' : ''}
+                                            <span class="font-serif font-bold text-xl text-sun">${formatBRL(startPrice)}</span>
+                                        </div>
+                                        <span class="bg-sun group-hover:bg-sun-hover text-acai-deep text-xs font-extrabold px-4 py-2 rounded-full transition">
+                                            ${item.customizable ? 'Montar' : 'Pedir'}
+                                        </span>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+                container.appendChild(section);
+            });
+            initRevealObserver();
+        }
+
+        let revealObserver = null;
+        function initRevealObserver() {
+            const els = document.querySelectorAll('.reveal:not(.active)');
+            if (!('IntersectionObserver' in window)) {
+                els.forEach(el => el.classList.add('active'));
+                return;
+            }
+            if (!revealObserver) {
+                revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+            }
+            els.forEach(el => revealObserver.observe(el));
+        }
+
+        function openBuilder(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            currentProduct = p;
+
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-badge').textContent = p.customizable ? 'Monte do seu jeito' : 'Pronto para saborear';
+
+            let html = `<div class="bg-[#3D103F] rounded-2xl p-3.5 text-xs sm:text-sm text-[#EBDCEB] border border-sun/20">${p.desc}</div>`;
+
+            // Escolha de base / sabor
+            if (p.bases) {
+                html += `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-cream">Escolha a base / sabor</h4>
+                            <span class="text-[11px] font-bold bg-sun text-acai-deep px-2.5 py-0.5 rounded-full">Obrigatório</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            ${p.bases.map((b, i) => `
+                                <label class="option-card cursor-pointer">
+                                    <input type="radio" name="builder-base" value="${b.label}" data-price="${b.price}" ${i === 0 ? 'checked' : ''} onchange="updateBuilderTotal()" class="sr-only">
+                                    <div class="bg-[#3D103F] border border-white/15 rounded-xl p-3 text-center transition">
+                                        <span class="block text-xs sm:text-sm font-bold text-cream">${b.label}</span>
+                                        <span class="block text-xs font-extrabold text-sun mt-0.5">${formatBRL(b.price)}</span>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (p.customizable) {
+                if (!p.onlyFruits) {
+                    html += `
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-cream">Cobertura</h4>
+                                <span class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">1 grátis</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                ${COBERTURAS.map(c => `
+                                    <label class="option-card cursor-pointer">
+                                        <input type="radio" name="builder-cob" value="${c}" class="sr-only">
+                                        <div class="bg-[#3D103F] border border-white/15 rounded-xl p-2.5 flex items-center gap-2 text-xs font-semibold text-cream transition">
+                                            <span class="check-dot w-4 h-4 rounded-full border border-white/30 flex items-center justify-center text-[10px] shrink-0">✓</span>
+                                            <span>${c}</span>
+                                        </div>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-cream">Frutas</h4>
+                            <span id="frutas-counter" class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">0 / 2 grátis</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            ${FRUTAS.map(f => `
+                                <label class="option-card cursor-pointer">
+                                    <input type="checkbox" name="builder-fruta" value="${f}" onchange="limitCheck('builder-fruta', 2, 'frutas-counter', event)" class="sr-only">
+                                    <div class="bg-[#3D103F] border border-white/15 rounded-xl p-2.5 flex items-center gap-2 text-xs font-semibold text-cream transition">
+                                        <span class="check-dot w-4 h-4 rounded border border-white/30 flex items-center justify-center text-[10px] shrink-0">✓</span>
+                                        <span>${f}</span>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+
+                if (!p.onlyFruits) {
+                    html += `
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-bold text-sm text-cream">Complementos</h4>
+                                <span id="comp-counter" class="text-[11px] font-bold bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">0 / 2 grátis</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                ${COMPLEMENTOS.map(comp => `
+                                    <label class="option-card cursor-pointer">
+                                        <input type="checkbox" name="builder-comp" value="${comp}" onchange="limitCheck('builder-comp', 2, 'comp-counter', event)" class="sr-only">
+                                        <div class="bg-[#3D103F] border border-white/15 rounded-xl p-2.5 flex items-center gap-2 text-xs font-semibold text-cream transition">
+                                            <span class="check-dot w-4 h-4 rounded border border-white/30 flex items-center justify-center text-[10px] shrink-0">✓</span>
+                                            <span>${comp}</span>
+                                        </div>
+                                    </label>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // Acréscimos pagos (Copo vs Marmita)
+                const t = p.type;
+                html += `
+                    <div class="space-y-2.5 pt-2 border-t border-white/10">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-bold text-sm text-cream">Acréscimos extras (opcional)</h4>
+                            <span class="text-[11px] font-bold bg-sun text-acai-deep px-2.5 py-0.5 rounded-full">Tabela ${t === 'marmita' ? 'Marmita' : 'Copo'}</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-2">
+                            ${ACRESCIMOS.map(a => `
+                                <label class="option-card cursor-pointer">
+                                    <input type="checkbox" name="builder-extra" value="${a.name}" data-price="${a[t]}" onchange="updateBuilderTotal()" class="sr-only">
+                                    <div class="bg-[#3D103F] border border-white/15 rounded-xl p-3 flex items-center justify-between text-xs font-semibold text-cream transition">
+                                        <span class="flex items-center gap-2">
+                                            <span class="check-dot w-4 h-4 rounded border border-white/30 flex items-center justify-center text-[10px] shrink-0">✓</span>
+                                            ${a.name}
+                                        </span>
+                                        <span class="text-sun font-extrabold">+ ${formatBRL(a[t])}</span>
+                                    </div>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `
+                <div class="space-y-1.5 pt-2 border-t border-white/10">
+                    <label for="builder-obs" class="text-xs font-bold text-[#EBDCEB] block">Observações (opcional)</label>
+                    <input id="builder-obs" type="text" placeholder="Ex: Sem leite condensado, separar fruta..." class="w-full bg-[#240725] text-cream placeholder:text-[#EBDCEB]/40 rounded-xl border border-white/15 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-sun">
+                </div>
+            `;
+
+            document.getElementById('modal-body').innerHTML = html;
+            updateBuilderTotal();
+            const modal = document.getElementById('builder-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBuilder() {
+            const modal = document.getElementById('builder-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            currentProduct = null;
+        }
+
+        function limitCheck(name, max, counterId, ev) {
+            const checked = document.querySelectorAll(`input[name="${name}"]:checked`);
+            if (checked.length > max) {
+                ev.target.checked = false;
+                showToast(`Limite de ${max} opções grátis.`);
+            }
+            const count = document.querySelectorAll(`input[name="${name}"]:checked`).length;
+            const el = document.getElementById(counterId);
+            if (el) el.textContent = `${count} / ${max} grátis`;
+        }
+
+        function updateBuilderTotal() {
+            if (!currentProduct) return;
+            const baseEl = document.querySelector('input[name="builder-base"]:checked');
+            let total = baseEl ? parseFloat(baseEl.dataset.price) : currentProduct.price;
+            document.querySelectorAll('input[name="builder-extra"]:checked').forEach(e => {
+                total += parseFloat(e.dataset.price || 0);
+            });
+            document.getElementById('modal-item-price').textContent = formatBRL(total);
+        }
+
+        function addBuiltItemToCart() {
+            if (!currentProduct) return;
+            const baseEl = document.querySelector('input[name="builder-base"]:checked');
+            const cobEl = document.querySelector('input[name="builder-cob"]:checked');
+            const frutas = Array.from(document.querySelectorAll('input[name="builder-fruta"]:checked')).map(e => e.value);
+            const comps = Array.from(document.querySelectorAll('input[name="builder-comp"]:checked')).map(e => e.value);
+            const extras = Array.from(document.querySelectorAll('input[name="builder-extra"]:checked')).map(e => ({
+                name: e.value, price: parseFloat(e.dataset.price)
+            }));
+            const obs = (document.getElementById('builder-obs')?.value || '').trim();
+
+            let unitPrice = baseEl ? parseFloat(baseEl.dataset.price) : currentProduct.price;
+            extras.forEach(e => unitPrice += e.price);
+
+            const title = baseEl ? `${currentProduct.name} (${baseEl.value})` : currentProduct.name;
+
+            cart.push({
+                uid: Date.now() + Math.random(),
+                name: title,
+                unitPrice,
+                cobertura: cobEl ? cobEl.value : null,
+                frutas, comps, extras, obs
+            });
+
+            closeBuilder();
+            const badge = document.getElementById('cart-badge');
+            badge.textContent = cart.length;
+            badge.classList.remove('badge-pop');
+            void badge.offsetWidth;
+            badge.classList.add('badge-pop');
+            renderCart();
+            showToast('Item adicionado ao seu pedido!');
+        }
+
+        function removeItem(uid) {
+            cart = cart.filter(i => i.uid !== uid);
+            document.getElementById('cart-badge').textContent = cart.length;
+            renderCart();
+        }
+
+        function renderCart() {
+            const list = document.getElementById('cart-items-list');
+            const fields = document.getElementById('cart-checkout-fields');
+            const btn = document.getElementById('whatsapp-btn');
+
+            if (cart.length === 0) {
+                list.innerHTML = `<div class="text-center py-12 text-sm text-[#EBDCEB]/80">Seu pedido está vazio. Escolha um açaí no cardápio!</div>`;
+                fields.classList.add('hidden');
+                btn.disabled = true;
+                document.getElementById('cart-subtotal').textContent = 'R$ 0,00';
+                document.getElementById('cart-fee').textContent = 'R$ 0,00';
+                document.getElementById('cart-total').textContent = 'R$ 0,00';
+                return;
+            }
+
+            fields.classList.remove('hidden');
+            btn.disabled = false;
+
+            list.innerHTML = cart.map(item => `
+                <div class="bg-[#3D103F] rounded-2xl p-3.5 border border-white/12 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h5 class="font-bold text-sm text-cream">${item.name}</h5>
+                            <span class="text-xs font-extrabold text-sun">${formatBRL(item.unitPrice)}</span>
+                        </div>
+                        <button onclick="removeItem(${item.uid})" class="text-rose-300 hover:bg-rose-500/20 p-1.5 rounded-lg text-xs font-bold transition">Remover</button>
+                    </div>
+                    <div class="text-[11px] text-[#EBDCEB]/85 space-y-0.5">
+                        ${item.cobertura ? `<p><strong class="text-cream">Cobertura:</strong> ${item.cobertura}</p>` : ''}
+                        ${item.frutas.length ? `<p><strong class="text-cream">Frutas:</strong> ${item.frutas.join(', ')}</p>` : ''}
+                        ${item.comps.length ? `<p><strong class="text-cream">Complementos:</strong> ${item.comps.join(', ')}</p>` : ''}
+                        ${item.extras.length ? `<p><strong class="text-cream">Acréscimos:</strong> ${item.extras.map(e => `${e.name} (+${formatBRL(e.price)})`).join(', ')}</p>` : ''}
+                        ${item.obs ? `<p class="italic"><strong class="text-cream">Obs:</strong> ${item.obs}</p>` : ''}
+                    </div>
+                </div>
+            `).join('');
+
+            const delivery = document.querySelector('input[name="deliveryType"]:checked')?.value || 'entrega';
+            const fee = delivery === 'entrega' ? DELIVERY_FEE : 0;
+            document.getElementById('address-wrapper').classList.toggle('hidden', delivery !== 'entrega');
+
+            const subtotal = cart.reduce((s, i) => s + i.unitPrice, 0);
+            document.getElementById('cart-subtotal').textContent = formatBRL(subtotal);
+            document.getElementById('cart-fee').textContent = fee > 0 ? formatBRL(fee) : 'Grátis';
+            document.getElementById('cart-total').textContent = formatBRL(subtotal + fee);
+        }
+
+        function openCart() {
+            renderCart();
+            const d = document.getElementById('cart-drawer');
+            d.classList.remove('hidden');
+            d.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            const d = document.getElementById('cart-drawer');
+            d.classList.add('hidden');
+            d.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function sendToWhatsApp() {
+            if (!cart.length) return;
+            const name = document.getElementById('customer-name').value.trim();
+            const delivery = document.querySelector('input[name="deliveryType"]:checked').value;
+            const address = document.getElementById('customer-address').value.trim();
+            const payment = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            const subtotal = cart.reduce((s, i) => s + i.unitPrice, 0);
+            const fee = delivery === 'entrega' ? DELIVERY_FEE : 0;
+            const total = subtotal + fee;
+
+            let msg = `*Olá, S&M Açaí! Gostaria de fazer um pedido:*\n\n`;
+            cart.forEach((item, i) => {
+                msg += `*${i + 1}. ${item.name}* — ${formatBRL(item.unitPrice)}\n`;
+                if (item.cobertura) msg += `• Cobertura: ${item.cobertura}\n`;
+                if (item.frutas.length) msg += `• Frutas: ${item.frutas.join(', ')}\n`;
+                if (item.comps.length) msg += `• Complementos: ${item.comps.join(', ')}\n`;
+                if (item.extras.length) msg += `• Acréscimos: ${item.extras.map(e => `${e.name} (+${formatBRL(e.price)})`).join(', ')}\n`;
+                if (item.obs) msg += `• Obs: ${item.obs}\n`;
+                msg += `\n`;
+            });
+            msg += `*Recebimento:* ${delivery === 'entrega' ? 'Entrega (+R$ 2,00)' : 'Retirada na loja (Grátis)'}\n`;
+            if (name) msg += `*Cliente:* ${name}\n`;
+            if (delivery === 'entrega' && address) msg += `*Endereço:* ${address}\n`;
+            msg += `*Pagamento:* ${payment}\n`;
+            msg += `*TOTAL:* ${formatBRL(total)}\n`;
+
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Sombra suave no header ao rolar
+        window.addEventListener('scroll', () => {
+            document.getElementById('main-header').classList.toggle('shadow-md', window.scrollY > 10);
+        });
+
+        // Fechar ao clicar fora
+        document.getElementById('builder-modal').addEventListener('click', e => { if (e.target.id === 'builder-modal') closeBuilder(); });
+        document.getElementById('cart-drawer').addEventListener('click', e => { if (e.target.id === 'cart-drawer') closeCart(); });
+
+        // Inicialização
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderMenu();
+        initRevealObserver();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
